@@ -1,4 +1,4 @@
-# ESTILO VIRAL — QOORA AI (v1.0 · 26-11-2026)
+# ESTILO VIRAL — QOORA AI (v1.1 · 13-12-2026)
 
 Cómo hacen sus reels las cuentas de referencia del nicho, y cómo lo aplicamos a QOORA.
 **Regla de oro:** copiamos la *forma* (ritmo, ganchos, animación), nunca el *fondo*. El fondo es siempre QOORA: agentes de IA, automatización y sistemas para negocios. Sin clientes, cifras ni resultados inventados.
@@ -37,6 +37,9 @@ Los vídeos que funcionan duran **30-65 s**. Los de menos de 3 k visualizaciones
 | Por dentro | "POR DENTRO: así funciona…" | "Por dentro: qué hace un agente de IA cuando nadie lo mira" |
 | N formas de | "3 formas de usar los modelos de Claude Code" | "3 tareas de tu negocio que un agente ya puede hacer solo" |
 | Error común | — | "El error que comete todo el mundo al automatizar con IA" |
+| X esconde algo (W50) | "Cada enlace de GitHub esconde un truco" (338 k) | "Cada WhatsApp de tu negocio esconde una tarea" |
+| Lo que no te cuentan (W50) | "Tu compañía de internet no te lo va a contar" (213 k) | "Nadie te lo dice: si automatizas el caos, tienes caos más rápido" |
+| El permiso (W50) | "…y no cambia nada hasta que le dices que sí" (550 k) | "El mejor agente de IA es el que te pide permiso" |
 
 Los ganchos se puntúan con `hookscore.py` (skill ig-reel). Si el ganador saca menos de 50, se reescribe.
 
@@ -63,7 +66,14 @@ Los ganchos se puntúan con `hookscore.py` (skill ig-reel). Si el ganador saca m
 - **Voz:** la de siempre (Manu Arias, ElevenLabs). Ritmo rápido, frases cortas, sin muletillas.
 - **CTA:** "Comenta AGENTE" (palabra clave de QOORA). Una sola petición por vídeo.
 
-## 6. Prohibido
+## 6. Novedades W50 (análisis del 13-12-2026)
+
+- **Beneficio cotidiano antes que la herramienta.** El mismo tema (wifi más rápido) fue viral en dos cuentas a la vez (550 k y 213 k). El gancho nombra algo que el espectador ya vive.
+- **El momento «te pide permiso»** aparece en 2 virales como clímax. Para QOORA es la escena `approval`: tarjeta «¿Lo mando?» con Sí / Cambiar.
+- **Corto también rinde:** 32 s con 2 trucos → 338 k. Si la idea da para menos, no se estira.
+- **El proceso del creador o productos para expertos no viajan** (2-3 k). Hablar siempre del negocio del espectador.
+
+## 7. Prohibido
 
 - Copiar textos, guiones, diseños concretos o música de las referencias.
 - Noticias o datos que no se hayan comprobado ese mismo día.
