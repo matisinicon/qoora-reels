@@ -65,6 +65,13 @@ export const sceneSchema = z.discriminatedUnion("type", [
     images: z.array(z.string()).optional(),
     sheet: z.string().optional(),
   }),
+  // ---------- casos de sector (restaurantes) ----------
+  z.object({ ...base, type: z.literal("rest_hook"), title: z.string(), accent: z.string().optional(), binWord: z.string(), stamp: z.string(), stampWord: z.string(), questionWord: z.string() }),
+  z.object({ ...base, type: z.literal("rest_culprit"), title: z.string(), noWord: z.string(), yesWord: z.string(), slam: z.string() }),
+  z.object({ ...base, type: z.literal("rest_problems"), title: z.string(), accent: z.string().optional(), cards: z.array(z.object({ text: z.string(), icon: z.enum(["eye", "calendar", "empty", "notebook"]), word: z.string() })).length(4) }),
+  z.object({ ...base, type: z.literal("rest_sheet"), header: z.string(), title: z.string(), accent: z.string().optional(), rows: z.array(z.object({ name: z.string(), stock: z.string(), min: z.string() })).min(3).max(7), linkWord: z.string() }),
+  z.object({ ...base, type: z.literal("rest_stock"), header: z.string(), title: z.string(), accent: z.string().optional(), items: z.array(z.object({ name: z.string(), level: z.number(), order: z.string() })).min(3).max(6), lowWord: z.string(), orderWord: z.string(), badge: z.string() }),
+  z.object({ ...base, type: z.literal("rest_report"), header: z.string(), title: z.string(), accent: z.string().optional(), docTitle: z.string(), wordWord: z.string(), pdfWord: z.string(), openWord: z.string(), checkWord: z.string(), doneWord: z.string(), stamp: z.string() }),
   // ---------- línea de casos (crema) ----------
   z.object({ ...base, type: z.literal("hook_chat"), pre: z.string(), slam: z.string(), business: z.string(), time: z.string(), message: z.string(), stamp: z.string(), stampWord: z.string() }),
   z.object({ ...base, type: z.literal("chips"), title: z.string(), accent: z.string().optional(), chips: z.array(z.object({ text: z.string(), tone: z.enum(["bad", "warn", "neutral", "ok"]), word: z.string() })).min(3).max(5) }),

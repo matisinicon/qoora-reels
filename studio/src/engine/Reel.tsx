@@ -9,6 +9,7 @@ import { C, MIX, VIDEO } from "../qoora/brand";
 import { D } from "../presentacion/kit";
 import * as Dk from "./scenesDark";
 import * as Cr from "./scenesCream";
+import * as Rs from "./scenesResto";
 import { LEAD, reelSpecSchema, ReelSpec, timeline, Timed } from "./spec";
 
 const render = (T: Timed, sig: { name: string; tagline: string }) => {
@@ -30,6 +31,12 @@ const render = (T: Timed, sig: { name: string; tagline: string }) => {
     case "mascot_reveal": return <Cr.MascotReveal T={T} s={s} sig={sig} />;
     case "chat_steps": return <Cr.ChatSteps T={T} s={s} sig={sig} />;
     case "agenda": return <Cr.AgendaScene T={T} s={s} sig={sig} />;
+    case "rest_hook": return <Rs.RestHook T={T} s={s} />;
+    case "rest_culprit": return <Rs.RestCulprit T={T} s={s} />;
+    case "rest_problems": return <Rs.RestProblems T={T} s={s} />;
+    case "rest_sheet": return <Rs.RestSheet T={T} s={s} />;
+    case "rest_stock": return <Rs.RestStock T={T} s={s} />;
+    case "rest_report": return <Rs.RestReport T={T} s={s} />;
     case "cta_cream": return <Cr.CtaCream T={T} s={s} sig={sig} />;
   }
 };

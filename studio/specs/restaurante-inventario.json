@@ -1,0 +1,930 @@
+{
+ "id": "restaurante-inventario",
+ "line": "dark",
+ "voice": "restaurante/voz.mp3",
+ "script": [
+  "¿Cuánto dinero tira tu restaurante a la BASURA cada semana?",
+  "Casi nadie lo sabe.",
+  "Y el problema no está en la cocina.",
+  "Está en las COMPRAS.",
+  "Se pide a ojo.",
+  "Unas cosas sobran y caducan.",
+  "Otras se acaban en mitad del servicio.",
+  "Y el inventario vive en una libreta, o en la cabeza de alguien.",
+  "Así que hemos creado un SISTEMA para restaurantes.",
+  "Paso uno: todo tu inventario, en una sola hoja conectada.",
+  "Paso dos: el sistema calcula qué se está acabando, y cuánto tienes que PEDIR.",
+  "Paso tres: te prepara un INFORME con gráficos, en Word y en PDF, sin que toques nada.",
+  "Tú lo abres, lo revisas, y haces el pedido.",
+  "Menos comida a la basura.",
+  "Menos sustos en mitad del servicio.",
+  {
+   "say": "Lo hemos construido en Córa AI, y lo adaptamos a tu restaurante.",
+   "show": "Lo hemos construido en QOORA AI, y lo adaptamos a tu restaurante."
+  },
+  "¿Quieres uno para tu negocio?",
+  "Comenta RESTAURANTE."
+ ],
+ "words": [
+  [
+   "¿Cuánto",
+   0.0,
+   0.32
+  ],
+  [
+   "dinero",
+   0.4,
+   0.64
+  ],
+  [
+   "tira",
+   0.72,
+   0.88
+  ],
+  [
+   "tu",
+   0.96,
+   1.04
+  ],
+  [
+   "restaurante",
+   1.16,
+   1.6
+  ],
+  [
+   "a",
+   1.64,
+   1.68
+  ],
+  [
+   "la",
+   1.72,
+   1.76
+  ],
+  [
+   "BASURA",
+   1.8,
+   2.16
+  ],
+  [
+   "cada",
+   2.32,
+   2.48
+  ],
+  [
+   "semana?",
+   2.56,
+   3.36
+  ],
+  [
+   "Casi",
+   3.467,
+   3.68
+  ],
+  [
+   "nadie",
+   3.84,
+   4.16
+  ],
+  [
+   "lo",
+   4.2,
+   4.24
+  ],
+  [
+   "sabe.",
+   4.32,
+   4.88
+  ],
+  [
+   "Y",
+   4.92,
+   4.96
+  ],
+  [
+   "el",
+   5.0,
+   5.04
+  ],
+  [
+   "problema",
+   5.12,
+   5.68
+  ],
+  [
+   "no",
+   5.76,
+   5.84
+  ],
+  [
+   "está",
+   5.92,
+   6.08
+  ],
+  [
+   "en",
+   6.12,
+   6.16
+  ],
+  [
+   "la",
+   6.2,
+   6.24
+  ],
+  [
+   "cocina.",
+   6.32,
+   7.04
+  ],
+  [
+   "Está",
+   7.2,
+   7.6
+  ],
+  [
+   "en",
+   7.68,
+   7.76
+  ],
+  [
+   "las",
+   7.84,
+   8.0
+  ],
+  [
+   "COMPRAS.",
+   8.08,
+   8.96
+  ],
+  [
+   "Se",
+   9.0,
+   9.04
+  ],
+  [
+   "pide",
+   9.12,
+   9.36
+  ],
+  [
+   "a",
+   9.4,
+   9.44
+  ],
+  [
+   "ojo.",
+   9.52,
+   10.0
+  ],
+  [
+   "Unas",
+   10.08,
+   10.24
+  ],
+  [
+   "cosas",
+   10.32,
+   10.64
+  ],
+  [
+   "sobran",
+   10.693,
+   11.12
+  ],
+  [
+   "y",
+   11.16,
+   11.2
+  ],
+  [
+   "caducan.",
+   11.28,
+   12.0
+  ],
+  [
+   "Otras",
+   12.04,
+   12.48
+  ],
+  [
+   "se",
+   12.56,
+   12.64
+  ],
+  [
+   "acaban",
+   12.72,
+   12.96
+  ],
+  [
+   "en",
+   13.04,
+   13.12
+  ],
+  [
+   "mitad",
+   13.2,
+   13.36
+  ],
+  [
+   "del",
+   13.44,
+   13.52
+  ],
+  [
+   "servicio.",
+   13.64,
+   14.32
+  ],
+  [
+   "Y",
+   14.347,
+   14.373
+  ],
+  [
+   "el",
+   14.4,
+   14.48
+  ],
+  [
+   "inventario",
+   14.52,
+   15.04
+  ],
+  [
+   "vive",
+   15.12,
+   15.36
+  ],
+  [
+   "en",
+   15.4,
+   15.44
+  ],
+  [
+   "una",
+   15.52,
+   15.6
+  ],
+  [
+   "libreta,",
+   15.68,
+   16.4
+  ],
+  [
+   "o",
+   16.48,
+   16.56
+  ],
+  [
+   "en",
+   16.6,
+   16.64
+  ],
+  [
+   "la",
+   16.72,
+   16.76
+  ],
+  [
+   "cabeza",
+   16.8,
+   17.12
+  ],
+  [
+   "de",
+   17.2,
+   17.28
+  ],
+  [
+   "alguien.",
+   17.36,
+   18.0
+  ],
+  [
+   "Así",
+   18.08,
+   18.24
+  ],
+  [
+   "que",
+   18.4,
+   18.56
+  ],
+  [
+   "hemos",
+   18.6,
+   18.88
+  ],
+  [
+   "creado",
+   18.96,
+   19.2
+  ],
+  [
+   "un",
+   19.28,
+   19.36
+  ],
+  [
+   "SISTEMA",
+   19.4,
+   19.92
+  ],
+  [
+   "para",
+   20.0,
+   20.08
+  ],
+  [
+   "restaurantes.",
+   20.16,
+   21.36
+  ],
+  [
+   "Paso",
+   21.44,
+   21.6
+  ],
+  [
+   "uno:",
+   21.68,
+   22.24
+  ],
+  [
+   "todo",
+   22.36,
+   22.48
+  ],
+  [
+   "tu",
+   22.56,
+   22.64
+  ],
+  [
+   "inventario,",
+   22.68,
+   23.36
+  ],
+  [
+   "en",
+   23.44,
+   23.52
+  ],
+  [
+   "una",
+   23.6,
+   23.76
+  ],
+  [
+   "sola",
+   23.84,
+   24.08
+  ],
+  [
+   "hoja",
+   24.16,
+   24.4
+  ],
+  [
+   "conectada.",
+   24.48,
+   25.36
+  ],
+  [
+   "Paso",
+   25.4,
+   25.68
+  ],
+  [
+   "dos:",
+   25.84,
+   26.32
+  ],
+  [
+   "el",
+   26.36,
+   26.4
+  ],
+  [
+   "sistema",
+   26.48,
+   26.8
+  ],
+  [
+   "calcula",
+   26.88,
+   27.28
+  ],
+  [
+   "qué",
+   27.44,
+   27.52
+  ],
+  [
+   "se",
+   27.6,
+   27.68
+  ],
+  [
+   "está",
+   27.76,
+   27.96
+  ],
+  [
+   "acabando,",
+   28.0,
+   28.64
+  ],
+  [
+   "y",
+   28.68,
+   28.72
+  ],
+  [
+   "cuánto",
+   28.88,
+   29.2
+  ],
+  [
+   "tienes",
+   29.28,
+   29.6
+  ],
+  [
+   "que",
+   29.64,
+   29.68
+  ],
+  [
+   "PEDIR.",
+   29.76,
+   30.4
+  ],
+  [
+   "Paso",
+   30.44,
+   30.72
+  ],
+  [
+   "tres:",
+   30.8,
+   31.44
+  ],
+  [
+   "te",
+   31.48,
+   31.52
+  ],
+  [
+   "prepara",
+   31.6,
+   31.92
+  ],
+  [
+   "un",
+   31.96,
+   32.0
+  ],
+  [
+   "INFORME",
+   32.08,
+   32.48
+  ],
+  [
+   "con",
+   32.56,
+   32.72
+  ],
+  [
+   "gráficos,",
+   32.84,
+   33.44
+  ],
+  [
+   "en",
+   33.52,
+   33.6
+  ],
+  [
+   "Word",
+   33.68,
+   34.0
+  ],
+  [
+   "y",
+   34.08,
+   34.16
+  ],
+  [
+   "en",
+   34.2,
+   34.24
+  ],
+  [
+   "PDF,",
+   34.4,
+   35.04
+  ],
+  [
+   "sin",
+   35.16,
+   35.28
+  ],
+  [
+   "que",
+   35.36,
+   35.44
+  ],
+  [
+   "toques",
+   35.52,
+   35.92
+  ],
+  [
+   "nada.",
+   36.0,
+   36.44
+  ],
+  [
+   "Tú",
+   36.56,
+   36.64
+  ],
+  [
+   "lo",
+   36.72,
+   36.8
+  ],
+  [
+   "abres,",
+   36.88,
+   37.36
+  ],
+  [
+   "lo",
+   37.4,
+   37.44
+  ],
+  [
+   "revisas,",
+   37.52,
+   38.16
+  ],
+  [
+   "y",
+   38.2,
+   38.24
+  ],
+  [
+   "haces",
+   38.32,
+   38.64
+  ],
+  [
+   "el",
+   38.68,
+   38.72
+  ],
+  [
+   "pedido.",
+   38.8,
+   39.52
+  ],
+  [
+   "Menos",
+   39.6,
+   39.84
+  ],
+  [
+   "comida",
+   39.92,
+   40.24
+  ],
+  [
+   "a",
+   40.32,
+   40.36
+  ],
+  [
+   "la",
+   40.4,
+   40.44
+  ],
+  [
+   "basura.",
+   40.48,
+   41.2
+  ],
+  [
+   "Menos",
+   41.28,
+   41.44
+  ],
+  [
+   "sustos",
+   41.52,
+   41.92
+  ],
+  [
+   "en",
+   42.0,
+   42.08
+  ],
+  [
+   "mitad",
+   42.16,
+   42.32
+  ],
+  [
+   "del",
+   42.4,
+   42.48
+  ],
+  [
+   "servicio.",
+   42.56,
+   43.36
+  ],
+  [
+   "Lo",
+   43.4,
+   43.44
+  ],
+  [
+   "hemos",
+   43.52,
+   43.76
+  ],
+  [
+   "construido",
+   43.84,
+   44.32
+  ],
+  [
+   "en",
+   44.4,
+   44.48
+  ],
+  [
+   "Córa",
+   44.56,
+   44.88
+  ],
+  [
+   "AI,",
+   44.96,
+   45.44
+  ],
+  [
+   "y",
+   45.48,
+   45.52
+  ],
+  [
+   "lo",
+   45.6,
+   45.64
+  ],
+  [
+   "adaptamos",
+   45.68,
+   46.16
+  ],
+  [
+   "a",
+   46.2,
+   46.24
+  ],
+  [
+   "tu",
+   46.28,
+   46.32
+  ],
+  [
+   "restaurante.",
+   46.4,
+   47.16
+  ],
+  [
+   "¿Quieres",
+   47.28,
+   47.6
+  ],
+  [
+   "uno",
+   47.68,
+   47.76
+  ],
+  [
+   "para",
+   47.84,
+   47.92
+  ],
+  [
+   "tu",
+   48.0,
+   48.08
+  ],
+  [
+   "negocio?",
+   48.16,
+   48.8
+  ],
+  [
+   "Comenta",
+   48.88,
+   49.28
+  ],
+  [
+   "RESTAURANTE.",
+   49.52,
+   50.56
+  ]
+ ],
+ "scenes": [
+  {
+   "type": "rest_hook",
+   "phrases": [
+    0,
+    1
+   ],
+   "title": "¿Cuánto dinero tira tu restaurante a la basura?",
+   "accent": "basura?",
+   "binWord": "BASURA",
+   "stamp": "CADA SEMANA",
+   "stampWord": "semana",
+   "questionWord": "Casi"
+  },
+  {
+   "type": "rest_culprit",
+   "phrases": [
+    2,
+    3
+   ],
+   "title": "El problema no está en la cocina…",
+   "noWord": "cocina",
+   "yesWord": "COMPRAS",
+   "slam": "COMPRAS"
+  },
+  {
+   "type": "rest_problems",
+   "phrases": [
+    4,
+    7
+   ],
+   "title": "Así se compra hoy",
+   "accent": "hoy",
+   "cards": [
+    {
+     "text": "Se pide a ojo",
+     "icon": "eye",
+     "word": "ojo"
+    },
+    {
+     "text": "Sobra y caduca",
+     "icon": "calendar",
+     "word": "caducan"
+    },
+    {
+     "text": "Falta en servicio",
+     "icon": "empty",
+     "word": "servicio"
+    },
+    {
+     "text": "En una libreta",
+     "icon": "notebook",
+     "word": "libreta"
+    }
+   ]
+  },
+  {
+   "type": "core_reveal",
+   "phrases": [
+    8,
+    8
+   ],
+   "name": "SISTEMA",
+   "tagline": "PARA RESTAURANTES",
+   "nameWord": "SISTEMA",
+   "taglineWord": "restaurantes"
+  },
+  {
+   "type": "rest_sheet",
+   "phrases": [
+    9,
+    9
+   ],
+   "header": "INVENTARIO",
+   "title": "Todo en una sola hoja",
+   "accent": "una sola hoja",
+   "linkWord": "conectada",
+   "rows": [
+    {
+     "name": "Tomate",
+     "stock": "4 kg",
+     "min": "10 kg"
+    },
+    {
+     "name": "Harina",
+     "stock": "25 kg",
+     "min": "15 kg"
+    },
+    {
+     "name": "Aceite",
+     "stock": "3 L",
+     "min": "12 L"
+    },
+    {
+     "name": "Mozzarella",
+     "stock": "6 kg",
+     "min": "5 kg"
+    },
+    {
+     "name": "Lechuga",
+     "stock": "2 cajas",
+     "min": "6 cajas"
+    }
+   ]
+  },
+  {
+   "type": "rest_stock",
+   "phrases": [
+    10,
+    10
+   ],
+   "header": "COMPRAS",
+   "title": "¿Qué pedir y cuánto?",
+   "accent": "cuánto?",
+   "lowWord": "acabando",
+   "orderWord": "PEDIR",
+   "badge": "Pedido calculado",
+   "items": [
+    {
+     "name": "Tomate",
+     "level": 0.25,
+     "order": "+8 kg"
+    },
+    {
+     "name": "Harina",
+     "level": 0.8,
+     "order": ""
+    },
+    {
+     "name": "Aceite",
+     "level": 0.2,
+     "order": "+10 L"
+    },
+    {
+     "name": "Mozzarella",
+     "level": 0.6,
+     "order": ""
+    },
+    {
+     "name": "Lechuga",
+     "level": 0.3,
+     "order": "+5 cajas"
+    }
+   ]
+  },
+  {
+   "type": "rest_report",
+   "phrases": [
+    11,
+    12
+   ],
+   "header": "INFORME",
+   "title": "Informe automático",
+   "accent": "automático",
+   "docTitle": "Informe de compras",
+   "wordWord": "Word",
+   "pdfWord": "PDF",
+   "openWord": "abres",
+   "checkWord": "revisas",
+   "doneWord": "pedido",
+   "stamp": "PEDIDO ✓"
+  },
+  {
+   "type": "manifesto",
+   "phrases": [
+    13,
+    14
+   ],
+   "line1": "Menos a la basura.",
+   "line2": "Menos sustos.",
+   "accent": "sustos.",
+   "word": "sustos"
+  },
+  {
+   "type": "cta_dark",
+   "phrases": [
+    15,
+    17
+   ],
+   "question": "¿Quieres uno para tu restaurante?",
+   "accent": "restaurante?",
+   "ctaWord": "RESTAURANTE",
+   "ctaText": "Comenta RESTAURANTE"
+  }
+ ]
+}
