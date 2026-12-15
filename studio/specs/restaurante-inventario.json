@@ -744,70 +744,172 @@
  ],
  "scenes": [
   {
-   "type": "rest_hook",
+   "type": "photo",
    "phrases": [
     0,
     1
    ],
+   "image": "restaurante/img/basura.jpg",
+   "move": "in",
    "title": "¿Cuánto dinero tira tu restaurante a la basura?",
    "accent": "basura?",
-   "binWord": "BASURA",
-   "stamp": "CADA SEMANA",
-   "stampWord": "semana",
-   "questionWord": "Casi"
+   "stamp": {
+    "text": "CADA SEMANA",
+    "word": "semana",
+    "y": 930
+   },
+   "counter": {
+    "word": "Casi",
+    "y": 640
+   }
   },
   {
-   "type": "rest_culprit",
+   "type": "photo",
    "phrases": [
     2,
-    3
+    2
    ],
+   "image": "restaurante/img/cocina.jpg",
+   "move": "left",
    "title": "El problema no está en la cocina…",
-   "noWord": "cocina",
-   "yesWord": "COMPRAS",
-   "slam": "COMPRAS"
-  },
-  {
-   "type": "rest_problems",
-   "phrases": [
-    4,
-    7
-   ],
-   "title": "Así se compra hoy",
-   "accent": "hoy",
-   "cards": [
+   "chips": [
     {
-     "text": "Se pide a ojo",
-     "icon": "eye",
-     "word": "ojo"
-    },
-    {
-     "text": "Sobra y caduca",
-     "icon": "calendar",
-     "word": "caducan"
-    },
-    {
-     "text": "Falta en servicio",
-     "icon": "empty",
-     "word": "servicio"
-    },
-    {
-     "text": "En una libreta",
-     "icon": "notebook",
-     "word": "libreta"
+     "text": "La cocina funciona",
+     "tone": "ok",
+     "word": "cocina",
+     "x": 90,
+     "y": 1080
     }
    ]
   },
   {
-   "type": "core_reveal",
+   "type": "photo",
+   "phrases": [
+    3,
+    3
+   ],
+   "image": "restaurante/img/entrega.jpg",
+   "move": "in",
+   "slam": {
+    "text": "COMPRAS",
+    "word": "COMPRAS",
+    "tone": "bad",
+    "y": 1000
+   }
+  },
+  {
+   "type": "photo",
+   "phrases": [
+    4,
+    4
+   ],
+   "image": "restaurante/img/dueno_almacen.jpg",
+   "move": "right",
+   "chips": [
+    {
+     "text": "¿Cuánto pido?",
+     "tone": "bad",
+     "word": "pide",
+     "x": 90,
+     "y": 480
+    }
+   ],
+   "stamp": {
+    "text": "A OJO",
+    "word": "ojo",
+    "y": 1000
+   }
+  },
+  {
+   "type": "photo",
+   "phrases": [
+    5,
+    5
+   ],
+   "image": "restaurante/img/nevera.jpg",
+   "move": "in",
+   "chips": [
+    {
+     "text": "Sobra",
+     "tone": "bad",
+     "word": "sobran",
+     "x": 90,
+     "y": 480
+    },
+    {
+     "text": "Caduca",
+     "tone": "bad",
+     "word": "caducan",
+     "x": 420,
+     "y": 980
+    }
+   ]
+  },
+  {
+   "type": "photo",
+   "phrases": [
+    6,
+    6
+   ],
+   "image": "restaurante/img/vacio.jpg",
+   "move": "in",
+   "chips": [
+    {
+     "text": "Sin stock",
+     "tone": "bad",
+     "word": "acaban",
+     "x": 90,
+     "y": 480
+    }
+   ],
+   "stamp": {
+    "text": "AGOTADO",
+    "word": "servicio",
+    "y": 1000
+   }
+  },
+  {
+   "type": "photo",
+   "phrases": [
+    7,
+    7
+   ],
+   "image": "restaurante/img/libreta.jpg",
+   "move": "up",
+   "chips": [
+    {
+     "text": "Inventario = libreta",
+     "tone": "bad",
+     "word": "libreta",
+     "x": 80,
+     "y": 480
+    },
+    {
+     "text": "Solo lo sabe uno",
+     "tone": "bad",
+     "word": "cabeza",
+     "x": 80,
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "type": "photo",
    "phrases": [
     8,
     8
    ],
-   "name": "SISTEMA",
-   "tagline": "PARA RESTAURANTES",
-   "nameWord": "SISTEMA",
-   "taglineWord": "restaurantes"
+   "image": "restaurante/img/portatil.jpg",
+   "move": "in",
+   "dim": 0.2,
+   "slam": {
+    "text": "SISTEMA",
+    "word": "SISTEMA",
+    "tone": "brand",
+    "sub": "PARA RESTAURANTES",
+    "y": 1000,
+    "size": 140
+   }
   },
   {
    "type": "rest_sheet",
@@ -815,6 +917,7 @@
     9,
     9
    ],
+   "photo": "restaurante/img/despensa.jpg",
    "header": "INVENTARIO",
    "title": "Todo en una sola hoja",
    "accent": "una sola hoja",
@@ -853,6 +956,7 @@
     10,
     10
    ],
+   "photo": "restaurante/img/despensa.jpg",
    "header": "COMPRAS",
    "title": "¿Qué pedir y cuánto?",
    "accent": "cuánto?",
@@ -893,6 +997,7 @@
     11,
     12
    ],
+   "photo": "restaurante/img/tablet.jpg",
    "header": "INFORME",
    "title": "Informe automático",
    "accent": "automático",
@@ -905,26 +1010,45 @@
    "stamp": "PEDIDO ✓"
   },
   {
-   "type": "manifesto",
+   "type": "photo",
    "phrases": [
     13,
     14
    ],
-   "line1": "Menos a la basura.",
-   "line2": "Menos sustos.",
-   "accent": "sustos.",
-   "word": "sustos"
+   "image": "restaurante/img/sala.jpg",
+   "move": "in",
+   "chips": [
+    {
+     "text": "Menos a la basura",
+     "tone": "ok",
+     "word": "basura",
+     "x": 90,
+     "y": 480
+    },
+    {
+     "text": "Menos sustos",
+     "tone": "ok",
+     "word": "sustos",
+     "x": 90,
+     "y": 600
+    }
+   ]
   },
   {
-   "type": "cta_dark",
+   "type": "photo",
    "phrases": [
     15,
     17
    ],
-   "question": "¿Quieres uno para tu restaurante?",
-   "accent": "restaurante?",
-   "ctaWord": "RESTAURANTE",
-   "ctaText": "Comenta RESTAURANTE"
+   "image": "restaurante/img/fachada.jpg",
+   "move": "out",
+   "dim": 0.05,
+   "cta": {
+    "question": "¿Quieres uno para tu restaurante?",
+    "accent": "restaurante?",
+    "word": "RESTAURANTE",
+    "text": "Comenta RESTAURANTE"
+   }
   }
  ]
 }

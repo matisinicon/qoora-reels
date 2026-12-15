@@ -3,7 +3,7 @@
  * Línea oscura de marca. Todo se mide con el reloj de palabras (`T.at("palabra")`).
  */
 import React from "react";
-import { interpolate, Sequence, useCurrentFrame } from "remotion";
+import { Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { EASE, FONT } from "../qoora/brand";
 import { BrandScene, Sfx, Subtitles } from "../qoora/components";
 import { D, DarkBackground, Defs, DSignature, DTitle, p, Pulse, useT } from "../presentacion/kit";
@@ -286,7 +286,7 @@ export const RestSheet: React.FC<S<"rest_sheet">> = ({ T, s }) => {
   const rows = s.rows.map((r, i) => ({ ...r, at: 0.5 + i * 0.22 }));
   const cols = ["Producto", "Stock", "Mínimo"];
   return (
-    <BrandScene camera={{ preset: "QOORA_PUSH_IN_01", focus: [540, 820] }} bg={D.bg} background={<DarkBackground glow={{ x: 540, y: 820 }} glowA={0.12} />} shakeAt={[tLink]}>
+    <BrandScene camera={{ preset: "QOORA_PUSH_IN_01", focus: [540, 820] }} bg={D.bg} background={s.photo ? <PhotoBg src={s.photo} move="in" dim={0.62} dur={T.dur} /> : <DarkBackground glow={{ x: 540, y: 820 }} glowA={0.12} />} shakeAt={[tLink]}>
       <DSignature />
       <StepHeader n={1} of={3} label={s.header} />
       <DTitle text={s.title} accent={s.accent} y={330} size={66} />
@@ -332,7 +332,7 @@ export const RestStock: React.FC<S<"rest_stock">> = ({ T, s }) => {
   const minX = X0 + W * 0.4;
   const bars = s.items.map((it, i) => ({ ...it, y: 640 + i * 125, grow: p(t, 0.3 + i * 0.12, 0.6, EASE.out), low: it.level < 0.4 }));
   return (
-    <BrandScene camera={{ preset: "QOORA_TILT_IN_R" }} bg={D.bg} background={<DarkBackground glow={{ x: 600, y: 820 }} glowA={0.1} />} shakeAt={[tLow, tOrder]}>
+    <BrandScene camera={{ preset: "QOORA_TILT_IN_R" }} bg={D.bg} background={s.photo ? <PhotoBg src={s.photo} move="in" dim={0.62} dur={T.dur} /> : <DarkBackground glow={{ x: 600, y: 820 }} glowA={0.1} />} shakeAt={[tLow, tOrder]}>
       <DSignature />
       <StepHeader n={2} of={3} label={s.header} />
       <DTitle text={s.title} accent={s.accent} y={330} size={66} />
@@ -398,7 +398,7 @@ export const RestReport: React.FC<S<"rest_report">> = ({ T, s }) => {
   const chartK = p(t, 0.9, 0.9, EASE.out);
   const checks = ["Stock revisado", "Pedido sugerido"];
   return (
-    <BrandScene camera={{ preset: "QOORA_PUSH_IN_01", focus: [540, 820] }} bg={D.bg} background={<DarkBackground glow={{ x: 540, y: 820 }} glowA={0.12 + 0.1 * p(t, tDone, 0.4)} />} shakeAt={[tPdf, tDone]}>
+    <BrandScene camera={{ preset: "QOORA_PUSH_IN_01", focus: [540, 820] }} bg={D.bg} background={s.photo ? <PhotoBg src={s.photo} move="in" dim={0.62} dur={T.dur} /> : <DarkBackground glow={{ x: 540, y: 820 }} glowA={0.12 + 0.1 * p(t, tDone, 0.4)} />} shakeAt={[tPdf, tDone]}>
       <DSignature />
       <StepHeader n={3} of={3} label={s.header} />
       <DTitle text={s.title} accent={s.accent} y={330} size={66} />
@@ -457,6 +457,104 @@ export const RestReport: React.FC<S<"rest_report">> = ({ T, s }) => {
       <Sfx name="DING" at={tCheck} />
       <Sfx name="DING" at={tCheck + 0.25} />
       <Sfx name="REWARD" at={tDone} />
+    </BrandScene>
+  );
+};
+
+/* ================================================================ FOTOS REALES (restaurante visible) */
+
+/** Foto a pantalla completa con movimiento de cámara lento, viñeta y degradados de marca */
+export const PhotoBg: React.FC<{ src: string; move?: "in" | "out" | "left" | "right" | "up"; dim?: number; dur: number }> = ({ src, move = "in", dim = 0, dur }) => {
+  const t = useT();
+  const k = Math.min(1, t / Math.max(1, dur));
+  const sc = move === "out" ? 1.22 - 0.12 * k : 1.06 + 0.14 * k;
+  const tx = move === "left" ? 40 - 80 * k : move === "right" ? -40 + 80 * k : 0;
+  const ty = move === "up" ? 40 - 80 * k : 0;
+  return (
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#050505" }}>
+      <Img src={staticFile(src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", scale: String(sc), translate: `${tx}px ${ty}px`, opacity: p(t, 0, 0.15) }} />
+      <div style={{ position: "absolute", inset: 0, background: `rgba(5,5,5,${dim})` }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(5,5,5,.88) 0%, rgba(5,5,5,.25) 26%, rgba(5,5,5,0) 45%, rgba(5,5,5,.15) 62%, rgba(5,5,5,.8) 82%, rgba(5,5,5,.92) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 220px rgba(0,0,0,.75)" }} />
+    </div>
+  );
+};
+
+const TONE = { bad: { bg: "#2a0707", bd: RED, fg: "#fff" }, ok: { bg: "#06200f", bd: GREEN, fg: "#fff" }, brand: { bg: "#1f1103", bd: D.orange, fg: "#fff" } } as const;
+
+export const PhotoScene: React.FC<S<"photo">> = ({ T, s }) => {
+  const t = useT();
+  const chips = (s.chips ?? []).map((c, i) => ({ ...c, at: T.at(c.word, 0.4 + i * 0.6) }));
+  const tStamp = s.stamp ? T.at(s.stamp.word, T.dur * 0.6) : -1;
+  const tSlam = s.slam ? T.at(s.slam.word, T.dur * 0.5) : -1;
+  const tCount = s.counter ? T.at(s.counter.word, 2) : -1;
+  const tCta = s.cta ? T.at(s.cta.word, T.dur - 1.2) : -1;
+  const shakes = [tStamp, tSlam, tCta, ...chips.filter((c) => c.tone === "bad").map((c) => c.at)].filter((x) => x >= 0);
+  const scramble = (k: number) => String((Math.floor(t * 30) * (7 + k * 13) + k * 31) % 10);
+  const slamTone = s.slam?.tone === "bad" ? RED : D.orange;
+  return (
+    <BrandScene camera={{ preset: "QOORA_PUSH_IN_01", focus: [540, 900] }} bg={D.bg} background={<PhotoBg src={s.image} move={s.move} dim={s.dim ?? 0} dur={T.dur} />} shakeAt={shakes}>
+      <DSignature />
+      {s.title && <DTitle text={s.title} accent={s.accent} y={270} size={s.titleSize ?? 68} />}
+      {chips.map((c, i) => {
+        const tn = TONE[c.tone];
+        return (
+          <div key={i} style={{ position: "absolute", left: c.x, top: c.y, opacity: t >= c.at - 0.05 ? 1 : 0, scale: String(pop(t, c.at - 0.05, 0.35)), transformOrigin: "0% 50%" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, background: tn.bg, border: `4px solid ${tn.bd}`, borderRadius: 22, padding: "12px 26px", fontFamily: FONT.head, fontWeight: 700, fontSize: 44, color: tn.fg, boxShadow: "0 18px 40px rgba(0,0,0,.55)" }}>
+              <span style={{ width: 18, height: 18, borderRadius: 9, background: tn.bd }} />
+              {c.text}
+            </div>
+          </div>
+        );
+      })}
+      {s.counter && (
+        <div style={{ position: "absolute", top: s.counter.y ?? 620, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p(t, tCount - 0.1, 0.2) }}>
+          <div style={{ scale: String(pop(t, tCount - 0.1)), background: "rgba(20,11,2,.9)", border: `3px solid ${D.orange}`, borderRadius: 26, padding: "10px 34px", fontFamily: FONT.head, fontWeight: 700, fontSize: 88, color: D.orange2, letterSpacing: 4 }}>
+            € {t < tCount + 0.9 ? `${scramble(1)}${scramble(2)}${scramble(3)}` : "¿ ?"}
+          </div>
+        </div>
+      )}
+      {s.stamp && (
+        <div style={{ position: "absolute", top: s.stamp.y ?? 860, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: t >= tStamp ? 1 : 0 }}>
+          <div style={{ rotate: "-9deg", scale: String(interpolate(t, [tStamp, tStamp + 0.18], [2.4, 1], { ...clamp, easing: EASE.out })), border: `9px solid ${s.stamp.tone === "ok" ? GREEN : RED}`, color: s.stamp.tone === "ok" ? GREEN : RED, background: "rgba(5,5,5,.55)", borderRadius: 18, padding: "8px 36px", fontFamily: FONT.head, fontWeight: 700, fontSize: 86, letterSpacing: 5 }}>
+            {s.stamp.text}
+          </div>
+        </div>
+      )}
+      {s.slam && (
+        <Late at={tSlam}>
+          <div style={{ position: "absolute", top: s.slam.y ?? 980, left: 0, right: 0, textAlign: "center" }}>
+            <div style={{ display: "inline-block", fontFamily: FONT.head, fontWeight: 700, fontSize: s.slam.size ?? 150, letterSpacing: 6, color: slamTone, textShadow: "0 10px 40px rgba(0,0,0,.8)", scale: String(interpolate(t, [tSlam, tSlam + 0.25], [1.9, 1], { ...clamp, easing: EASE.out })) }}>{s.slam.text}</div>
+            {s.slam.sub && <div style={{ marginTop: 6, fontFamily: FONT.body, fontWeight: 700, fontSize: 34, letterSpacing: 8, color: "#fff", opacity: p(t, tSlam + 0.5, 0.3) }}>{s.slam.sub}</div>}
+          </div>
+        </Late>
+      )}
+      {s.cta && (
+        <>
+          <div style={{ position: "absolute", top: 760, left: 0, right: 0, textAlign: "center", fontFamily: FONT.head, fontWeight: 700, fontSize: 96, letterSpacing: 8, color: "#fff", opacity: p(t, 0.2, 0.4), textShadow: "0 10px 40px rgba(0,0,0,.8)" }}>
+            QOORA <span style={{ color: D.orange }}>AI</span>
+          </div>
+          <DTitle text={s.cta.question} accent={s.cta.accent} y={900} size={60} delay={0.5} />
+          <div style={{ position: "absolute", top: 1110, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+            <div style={{ background: D.orange, color: "#050505", borderRadius: 60, padding: "24px 56px", fontFamily: FONT.head, fontWeight: 700, fontSize: 54, opacity: t < tCta ? 0 : 1, scale: String(interpolate(t, [tCta, tCta + 0.35], [0, 1], { ...clamp, easing: EASE.back })) }}>{s.cta.text}</div>
+          </div>
+        </>
+      )}
+      <Subtitles phrases={T.phrases} y={SUB_Y + 60} dark />
+      <Sfx name="WHOOSH" at={0} />
+      {chips.map((c, i) => (
+        <React.Fragment key={i}>
+          <Sfx name="POP" at={c.at - 0.05} />
+          <Sfx name={c.tone === "bad" ? "BUZZ" : "DING"} at={c.at + 0.05} />
+        </React.Fragment>
+      ))}
+      {s.counter && <Sfx name="TYPE" at={tCount - 0.1} />}
+      {s.counter && <Sfx name="BUZZ" at={tCount + 0.9} />}
+      {s.stamp && <Sfx name="IMPACT" at={tStamp} />}
+      {s.slam && <Sfx name="RISER" at={Math.max(0, tSlam - 0.9)} />}
+      {s.slam && <Sfx name={s.slam.tone === "brand" ? "REVEAL" : "BOOM"} at={tSlam} />}
+      {s.cta && <Sfx name="BOOM" at={0.1} />}
+      {s.cta && <Sfx name="IMPACT" at={tCta} />}
     </BrandScene>
   );
 };

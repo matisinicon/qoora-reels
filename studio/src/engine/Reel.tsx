@@ -37,6 +37,7 @@ const render = (T: Timed, sig: { name: string; tagline: string }) => {
     case "rest_sheet": return <Rs.RestSheet T={T} s={s} />;
     case "rest_stock": return <Rs.RestStock T={T} s={s} />;
     case "rest_report": return <Rs.RestReport T={T} s={s} />;
+    case "photo": return <Rs.PhotoScene T={T} s={s} />;
     case "cta_cream": return <Cr.CtaCream T={T} s={s} sig={sig} />;
   }
 };
