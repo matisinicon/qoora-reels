@@ -3,7 +3,8 @@
  * Línea oscura de marca. Todo se mide con el reloj de palabras (`T.at("palabra")`).
  */
 import React from "react";
-import { Img, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { Audio } from "@remotion/media";
+import { Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { EASE, FONT } from "../qoora/brand";
 import { BrandScene, Sfx, Subtitles } from "../qoora/components";
 import { D, DarkBackground, Defs, DSignature, DTitle, p, Pulse, useT } from "../presentacion/kit";
@@ -463,19 +464,39 @@ export const RestReport: React.FC<S<"rest_report">> = ({ T, s }) => {
 
 /* ================================================================ FOTOS REALES (restaurante visible) */
 
-/** Foto a pantalla completa con movimiento de cámara lento, viñeta y degradados de marca */
-export const PhotoBg: React.FC<{ src: string; move?: "in" | "out" | "left" | "right" | "up"; dim?: number; dur: number }> = ({ src, move = "in", dim = 0, dur }) => {
+/** Partículas de luz cálidas flotando (deterministas) */
+const Dust: React.FC = () => {
+  const t = useT();
+  return (
+    <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: 1080, height: 1920, mixBlendMode: "screen" }}>
+      {Array.from({ length: 26 }, (_, i) => {
+        const sx = (i * 397) % 1080, sy = (i * 733) % 1920, sp = 18 + (i % 5) * 9;
+        const y = (sy - t * sp + 1920 * 4) % 1920, x = sx + Math.sin(t * 0.8 + i) * 22;
+        const r = 2 + (i % 3) * 1.6;
+        return <circle key={i} cx={x} cy={y} r={r} fill={i % 4 ? "#FFB45A" : "#FFFFFF"} opacity={0.18 + 0.22 * (0.5 + 0.5 * Math.sin(t * 2 + i))} />;
+      })}
+    </svg>
+  );
+};
+
+/** Fondo a pantalla completa: foto (con movimiento de cámara) o clip animado, con viñeta, degradados y partículas */
+export const PhotoBg: React.FC<{ src: string; move?: "in" | "out" | "left" | "right" | "up"; dim?: number; dur: number; zoom?: number; shiftX?: number }> = ({ src, move = "in", dim = 0, dur, zoom = 1, shiftX = 0 }) => {
   const t = useT();
   const k = Math.min(1, t / Math.max(1, dur));
-  const sc = move === "out" ? 1.22 - 0.12 * k : 1.06 + 0.14 * k;
-  const tx = move === "left" ? 40 - 80 * k : move === "right" ? -40 + 80 * k : 0;
-  const ty = move === "up" ? 40 - 80 * k : 0;
+  const isVideo = src.endsWith(".mp4");
+  const sc = isVideo ? 1.02 + 0.05 * k : move === "out" ? 1.22 - 0.12 * k : 1.06 + 0.14 * k;
+  const tx = isVideo ? 0 : move === "left" ? 40 - 80 * k : move === "right" ? -40 + 80 * k : 0;
+  const ty = isVideo ? 0 : move === "up" ? 40 - 80 * k : 0;
+  const style: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", scale: String(sc * zoom), translate: `${tx + shiftX}px ${ty}px` };
+  const rate = Math.max(0.55, Math.min(1, 4.9 / Math.max(0.1, dur)));
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#050505" }}>
-      <Img src={staticFile(src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", scale: String(sc), translate: `${tx}px ${ty}px`, opacity: p(t, 0, 0.15) }} />
+      {isVideo ? <OffthreadVideo src={staticFile(src)} muted playbackRate={rate} style={style} /> : <Img src={staticFile(src)} style={style} />}
       <div style={{ position: "absolute", inset: 0, background: `rgba(5,5,5,${dim})` }} />
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(5,5,5,.88) 0%, rgba(5,5,5,.25) 26%, rgba(5,5,5,0) 45%, rgba(5,5,5,.15) 62%, rgba(5,5,5,.8) 82%, rgba(5,5,5,.92) 100%)" }} />
-      <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 220px rgba(0,0,0,.75)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(5,5,5,.85) 0%, rgba(5,5,5,.2) 24%, rgba(5,5,5,0) 42%, rgba(5,5,5,.1) 62%, rgba(5,5,5,.75) 82%, rgba(5,5,5,.9) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 220px rgba(0,0,0,.7)" }} />
+      <Dust />
+      <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.35 * (1 - p(t, 0, 0.12)) }} />
     </div>
   );
 };
@@ -493,7 +514,7 @@ export const PhotoScene: React.FC<S<"photo">> = ({ T, s }) => {
   const scramble = (k: number) => String((Math.floor(t * 30) * (7 + k * 13) + k * 31) % 10);
   const slamTone = s.slam?.tone === "bad" ? RED : D.orange;
   return (
-    <BrandScene camera={{ preset: "QOORA_PUSH_IN_01", focus: [540, 900] }} bg={D.bg} background={<PhotoBg src={s.image} move={s.move} dim={s.dim ?? 0} dur={T.dur} />} shakeAt={shakes}>
+    <BrandScene camera={{ preset: "QOORA_PUSH_IN_01", focus: [540, 900] }} bg={D.bg} background={<PhotoBg src={s.image} move={s.move} dim={s.dim ?? 0} dur={T.dur} zoom={s.zoom} shiftX={s.shiftX} />} shakeAt={shakes}>
       <DSignature />
       {s.title && <DTitle text={s.title} accent={s.accent} y={270} size={s.titleSize ?? 68} />}
       {chips.map((c, i) => {
@@ -553,6 +574,14 @@ export const PhotoScene: React.FC<S<"photo">> = ({ T, s }) => {
       {s.stamp && <Sfx name="IMPACT" at={tStamp} />}
       {s.slam && <Sfx name="RISER" at={Math.max(0, tSlam - 0.9)} />}
       {s.slam && <Sfx name={s.slam.tone === "brand" ? "REVEAL" : "BOOM"} at={tSlam} />}
+      {(s.sfx ?? []).map((x, i) => {
+        const at = x.word ? T.at(x.word, x.at ?? 0) + (x.at ?? 0) * (x.word ? 0 : 1) : x.at ?? 0;
+        return (
+          <Sequence key={`c${i}`} from={Math.max(0, Math.round(at * 30))} layout="none">
+            <Audio src={staticFile(x.src)} volume={x.vol ?? 0.5} />
+          </Sequence>
+        );
+      })}
       {s.cta && <Sfx name="BOOM" at={0.1} />}
       {s.cta && <Sfx name="IMPACT" at={tCta} />}
     </BrandScene>

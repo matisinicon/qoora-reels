@@ -7,6 +7,7 @@ import { Presentacion } from "./presentacion/Presentacion";
 import { Portada } from "./presentacion/Portada";
 import { PortadaRastro } from "./qoora/PortadaRastro";
 import { PortadaRestaurante } from "./qoora/PortadaRestaurante";
+import { PortadaRestaurante3D } from "./qoora/PortadaRestaurante3D";
 import { calculateReelMetadata, Reel, reelSchema } from "./engine/Reel";
 import presentacionSpec from "../specs/qoora-presentacion.json";
 import type { ReelSpec } from "./engine/spec";
@@ -66,6 +67,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ spec: presentacionSpec as ReelSpec }}
       />
       <Still id="RASTRO-Portada" component={PortadaRastro} width={VIDEO.width} height={VIDEO.height} />
+      <Still id="Restaurante3D-Portada" component={PortadaRestaurante3D} width={VIDEO.width} height={VIDEO.height} />
       <Still id="Restaurante-Portada" component={PortadaRestaurante} width={VIDEO.width} height={VIDEO.height} />
       <Still id="QOORA-Portada" component={Portada} width={VIDEO.width} height={VIDEO.height} />
     </>

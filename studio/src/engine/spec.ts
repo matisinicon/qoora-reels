@@ -78,6 +78,8 @@ export const sceneSchema = z.discriminatedUnion("type", [
     image: z.string(),
     move: z.enum(["in", "out", "left", "right", "up"]).optional(),
     dim: z.number().optional(),
+    zoom: z.number().optional(),
+    shiftX: z.number().optional(),
     title: z.string().optional(),
     accent: z.string().optional(),
     titleSize: z.number().optional(),
@@ -86,6 +88,7 @@ export const sceneSchema = z.discriminatedUnion("type", [
     slam: z.object({ text: z.string(), word: z.string(), tone: z.enum(["bad", "brand"]).optional(), sub: z.string().optional(), y: z.number().optional(), size: z.number().optional() }).optional(),
     counter: z.object({ word: z.string(), y: z.number().optional() }).optional(),
     cta: z.object({ question: z.string(), accent: z.string().optional(), word: z.string(), text: z.string() }).optional(),
+    sfx: z.array(z.object({ src: z.string(), word: z.string().optional(), at: z.number().optional(), vol: z.number().optional() })).optional(),
   }),
   // ---------- línea de casos (crema) ----------
   z.object({ ...base, type: z.literal("hook_chat"), pre: z.string(), slam: z.string(), business: z.string(), time: z.string(), message: z.string(), stamp: z.string(), stampWord: z.string() }),
@@ -120,6 +123,7 @@ export const reelSpecSchema = z.object({
   line: z.enum(["dark", "cream"]),
   signature: z.object({ name: z.string(), tagline: z.string() }).optional(), // solo línea crema
   voice: z.string(), // archivo en public/
+  music: z.object({ src: z.string(), vol: z.number() }).optional(), // música de fondo (bajo la voz)
   script: z.array(line), // frases tal y como se dicen (say) y se muestran (show)
   words: z.array(word), // Scribe: [texto, inicio, fin]
   scenes: z.array(sceneSchema).min(3),

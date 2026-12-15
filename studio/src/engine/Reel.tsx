@@ -42,6 +42,15 @@ const render = (T: Timed, sig: { name: string; tagline: string }) => {
   }
 };
 
+const Music: React.FC<{ src: string; vol: number }> = ({ src, vol }) => {
+  const { durationInFrames } = useVideoConfig();
+  return (
+    <Sequence name="Música">
+      <Audio src={staticFile(src)} volume={(f) => vol * Math.min(1, f / 12, (durationInFrames - f) / 45)} />
+    </Sequence>
+  );
+};
+
 export const Reel: React.FC<{ spec: ReelSpec }> = ({ spec }) => {
   const { fps } = useVideoConfig();
   const { scenes } = timeline(spec);
@@ -53,6 +62,7 @@ export const Reel: React.FC<{ spec: ReelSpec }> = ({ spec }) => {
           {render(T, sig)}
         </Sequence>
       ))}
+      {spec.music && <Music src={spec.music.src} vol={spec.music.vol} />}
       <Sequence from={Math.round(LEAD * fps)} name="Voz oficial">
         <Audio src={staticFile(spec.voice)} volume={MIX.voice} />
       </Sequence>
